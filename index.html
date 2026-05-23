@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DFWM — 동대문 패션상권 전문가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F9F8F5;
+  --ink:#111108;
+  --ink2:#5A5948;
+  --gold:#B8933E;
+  --gold2:#D4B46A;
+  --rule:#E0DDCF;
+  --white:#FFFFFF;
+  --dark:#16150E;
+  --serif:'Noto Serif KR',Georgia,serif;
+  --sans:'Noto Sans KR',sans-serif;
+  --display:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.22,.68,0,1.2);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 56px;
+  transition:background .4s,border-bottom .4s;
+}
+nav.on{background:rgba(249,248,245,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.nav-logo{
+  font-family:var(--display);font-size:1.55rem;letter-spacing:.18em;
+  color:var(--white);transition:color .3s;
+}
+nav.on .nav-logo{color:var(--ink)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);transition:color .25s;
+}
+nav.on .nav-links a{color:var(--ink2)}
+.nav-links a:hover{color:var(--gold)!important}
+
+/* HERO */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 56px 72px;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://blogthumb.pstatic.net/MjAyNjA1MjBfMjQ2/MDAxNzc5MjU5Njc5ODcx.VwZUwjU26LXv9Zr5awlcPGhW_VSL_rgXWtRnUTp-dKYg.dRA9fe5xPdvFSKuK80uL1uhmSuwp-N_Kou7_6DevndEg.JPEG/KakaoTalk_20260520_145844998.jpg?type=s2') center/cover no-repeat;
+  filter:brightness(.45) saturate(.8);
+  transition:transform 8s ease;
+}
+#hero:hover .hero-bg{transform:scale(1.03)}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(16,15,8,.9) 0%, rgba(16,15,8,.3) 60%, transparent 100%);
+}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-tag{
+  display:inline-block;border:1px solid rgba(184,147,62,.6);
+  color:var(--gold2);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  padding:6px 16px;margin-bottom:28px;
+  opacity:0;animation:au .7s .2s forwards;
+}
+.hero-h1{
+  font-family:var(--display);
+  font-size:clamp(60px,9vw,120px);line-height:.9;letter-spacing:.04em;
+  color:var(--white);margin-bottom:16px;
+  opacity:0;animation:au .7s .4s forwards;
+}
+.hero-h1 span{color:var(--gold)}
+.hero-sub{
+  font-family:var(--serif);font-size:clamp(18px,2.5vw,26px);font-weight:300;
+  color:rgba(255,255,255,.75);letter-spacing:.02em;margin-bottom:36px;
+  opacity:0;animation:au .7s .6s forwards;
+}
+.hero-desc{
+  font-size:.92rem;color:rgba(255,255,255,.55);max-width:480px;line-height:2;
+  opacity:0;animation:au .7s .8s forwards;
+}
+.hero-scroll{
+  margin-top:56px;display:flex;align-items:center;gap:14px;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4);
+  opacity:0;animation:au .7s 1.1s forwards;
+}
+.sline{width:36px;height:1px;background:var(--gold);position:relative;overflow:hidden}
+.sline::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:1px;background:#fff;
+  animation:slide 2s 1.5s infinite;
+}
+@keyframes slide{to{left:200%}}
+@keyframes au{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* IDENTITY BAR */
+#identity{background:var(--dark);padding:36px 56px}
+.id-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px}
+.id-item{text-align:center}
+.id-num{font-family:var(--display);font-size:2.6rem;letter-spacing:.08em;color:var(--gold2)}
+.id-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+
+/* ABOUT */
+#about{background:var(--white);padding:120px 56px}
+.about-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:start}
+.about-img-wrap{position:relative}
+.about-img{
+  width:100%;aspect-ratio:3/4;overflow:hidden;
+}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.about-img:hover img{transform:scale(1.04)}
+.about-img-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--gold);color:var(--white);
+  padding:18px 20px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  font-family:var(--display);font-size:1rem;letter-spacing:.15em;
+  line-height:1.3;text-align:center;
+}
+.section-label{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.about-text h2{
+  font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:400;
+  line-height:1.35;margin-bottom:28px;
+}
+.about-text h2 em{font-style:italic;color:var(--gold)}
+.about-text p{color:var(--ink2);margin-bottom:14px;font-size:.94rem}
+.about-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{
+  border:1px solid var(--rule);background:var(--bg);
+  padding:7px 14px;font-size:.78rem;color:var(--ink2);
+  letter-spacing:.04em;transition:border-color .25s,color .25s;cursor:default;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+
+/* WORK GRID */
+#work{background:var(--bg);padding:120px 56px}
+.section-head{max-width:1100px;margin:0 auto 48px;display:flex;justify-content:space-between;align-items:flex-end}
+.section-head h2{font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-weight:400}
+.section-head h2 em{font-style:italic;color:var(--gold)}
+.grid-link{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:2px;transition:color .25s,border-color .25s}
+.grid-link:hover{color:var(--gold);border-color:var(--gold)}
+.work-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:16px}
+.work-item{position:relative;overflow:hidden;background:var(--dark);cursor:pointer}
+.work-item.tall{grid-row:span 2}
+.work-img{
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+}
+.work-item.tall .work-img{aspect-ratio:2/3;height:100%}
+.work-img img{width:100%;height:100%;transition:transform .6s var(--ease)}
+.work-item:hover .work-img img{transform:scale(1.08)}
+.work-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(16,15,8,.85) 0%,transparent 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px;opacity:0;transition:opacity .35s;
+}
+.work-item:hover .work-overlay{opacity:1}
+.work-cat{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.work-title{font-family:var(--serif);font-size:1.05rem;color:var(--white);font-weight:400;line-height:1.3}
+
+/* EXPERTISE */
+#expertise{background:var(--ink);padding:120px 56px}
+.exp-inner{max-width:1100px;margin:0 auto}
+.exp-inner .section-label{color:var(--gold2)}
+.exp-inner h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,40px);font-weight:300;color:var(--white);margin-bottom:56px;line-height:1.3}
+.exp-inner h2 em{font-style:italic;color:var(--gold)}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.exp-card{background:var(--ink);padding:44px 36px;position:relative;overflow:hidden;transition:background .3s}
+.exp-card:hover{background:#1D1C13}
+.exp-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+}
+.exp-card:hover::before{transform:scaleX(1)}
+.exp-icon{font-size:2rem;margin-bottom:20px}
+.exp-card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;color:var(--white);margin-bottom:12px}
+.exp-card p{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.8}
+
+/* BLOG STRIP */
+#blog{background:var(--bg);padding:120px 56px}
+.blog-inner{max-width:1100px;margin:0 auto}
+.blog-inner h2{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-weight:400;margin-bottom:40px}
+.blog-inner h2 em{font-style:italic;color:var(--gold)}
+.blog-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.blog-card{background:var(--white);overflow:hidden;transition:box-shadow .3s}
+.blog-card:hover{box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.blog-thumb{aspect-ratio:4/3;overflow:hidden}
+.blog-thumb img{width:100%;height:100%;transition:transform .5s var(--ease)}
+.blog-card:hover .blog-thumb img{transform:scale(1.06)}
+.blog-body{padding:18px 16px 20px}
+.blog-date{font-size:.72rem;letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
+.blog-title{font-size:.88rem;color:var(--ink);line-height:1.55;font-weight:400}
+
+/* VISION */
+#vision{
+  background:var(--dark);padding:120px 56px;
+  position:relative;overflow:hidden;
+}
+.vision-bg{
+  position:absolute;inset:0;
+  background:url('https://blogthumb.pstatic.net/MjAyNTA5MDNfNTgg/MDAxNzU2ODczNzY1NzY0.00AJHNea55KHZUqYNA2T1L4G7GtWFWfur3t5w8X0rJkg.-zz9J7X5tYGNXJYBWzV3NPdoCg1awEFU94fROdqHhEwg.PNG/KakaoTalk_20250903_131948189_05.png?type=s2') center/cover no-repeat;
+  opacity:.12;
+}
+.vision-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.vision-inner .section-label{color:var(--gold2);justify-content:center;display:block;text-align:center;margin-bottom:24px}
+.vision-inner h2{
+  font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:300;
+  color:var(--white);line-height:1.4;margin-bottom:28px;
+}
+.vision-inner h2 em{font-style:italic;color:var(--gold)}
+.vision-inner p{color:rgba(255,255,255,.5);line-height:2;font-size:.95rem;margin-bottom:48px}
+.cta-btn{
+  display:inline-block;border:1px solid var(--gold);color:var(--gold);
+  padding:14px 36px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;
+  transition:background .3s,color .3s;
+}
+.cta-btn:hover{background:var(--gold);color:var(--dark)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:28px 56px;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--display);font-size:1.1rem;letter-spacing:.18em;color:rgba(255,255,255,.3)}
+.footer-txt{font-size:.75rem;color:rgba(255,255,255,.25);letter-spacing:.08em}
+.footer-link{font-size:.72rem;letter-spacing:.14em;color:var(--gold);opacity:.6;transition:opacity .25s}
+.footer-link:hover{opacity:1}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.r.v{opacity:1;transform:none}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}
+
+@media(max-width:900px){
+  nav,#hero,section,#identity,#about,#work,#expertise,#blog,#vision,footer{padding-left:24px;padding-right:24px}
+  .about-wrap{grid-template-columns:1fr;gap:48px}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .work-item.tall{grid-row:auto}
+  .work-item.tall .work-img{aspect-ratio:1/1}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .blog-strip{grid-template-columns:1fr 1fr}
+  .id-inner{justify-content:center}
+  .section-head{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">DFWM</a>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#work">활동</a></li>
+    <li><a href="#expertise">전문분야</a></li>
+    <li><a href="#vision">비전</a></li>
+    <li><a href="https://blog.naver.com/aboutdfwm" target="_blank">블로그</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">서울 중구 · 동대문 패션상권 전문가</span>
+    <h1 class="hero-h1">D<span>F</span>WM</h1>
+    <p class="hero-sub">동대문 패션을 설계하는 사람</p>
+    <p class="hero-desc">
+      서울 중구청 동대문상권 담당으로서 K-패션 도매시장의 디지털 전환,
+      상인 교육, 해외 바이어 유치, 전통시장 협업을 이끌고 있습니다.
+      DFWM은 이 현장 경험을 기반으로 구축하는 개인 브랜드입니다.
+    </p>
+    <div class="hero-scroll">
+      <div class="sline"></div>
+      Scroll down
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY BAR -->
+<div id="identity">
+  <div class="id-inner">
+    <div class="id-item r">
+      <div class="id-num">3+</div>
+      <div class="id-label">활동 연차 (바이어라운지)</div>
+    </div>
+    <div class="id-item r d1">
+      <div class="id-num">30+</div>
+      <div class="id-label">진행 AI 교육·스터디</div>
+    </div>
+    <div class="id-item r d2">
+      <div class="id-num">10+</div>
+      <div class="id-label">협력 시장·기관</div>
+    </div>
+    <div class="id-item r d3">
+      <div class="id-num">K-패션</div>
+      <div class="id-label">동대문 = K-Fashion Hub</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img-wrap r">
+      <div class="about-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNjA1MjJfMjUz/MDAxNzc5NDI3MTIxMDc3.--1pOgtmAE4HSdGgMtcqyJYiLob3HQqA61smePxK3y0g.fcfNFpnDV7o5UYLB2WS4HOn8BgzuybqgBQ0DxRtu-74g.PNG/92add947-4ee4-4f26-8889-1bd328443bdf.png?type=s2"
+             alt="AI 활용 기술 스터디" loading="lazy">
+      </div>
+      <div class="about-img-badge">동대문<br>DFWM</div>
+    </div>
+    <div class="about-text r d1">
+      <p class="section-label">About DFWM</p>
+      <h2>동대문 상권에서<br><em>10년을 기획해온</em><br>전문가</h2>
+      <p>
+        서울 중구청 동대문상권 담당 공무원으로서,
+        동대문 패션도매시장의 디지털 전환과 상권 활성화를 최전선에서 이끌고 있습니다.
+        바이어라운지 운영, AI 교육, 해외 바이어 유치, 이벤트 기획까지—
+        현장 중심의 실무 경험이 DFWM 브랜드의 핵심 자산입니다.
+      </p>
+      <p>
+        단순한 행정 업무를 넘어 동대문 상인들과 함께 성장하는 생태계를 만들고,
+        K-패션이 세계 시장으로 나아갈 수 있는 길을 열어가고 있습니다.
+        DFWM은 이 모든 경험을 바탕으로 한 개인 브랜드입니다.
+      </p>
+      <div class="about-chips">
+        <span class="chip">K-패션 상권 활성화</span>
+        <span class="chip">AI 도입 · 교육</span>
+        <span class="chip">바이어 유치</span>
+        <span class="chip">이벤트 기획</span>
+        <span class="chip">전통시장 협업</span>
+        <span class="chip">라이브커머스</span>
+        <span class="chip">홍보영상 제작</span>
+        <span class="chip">중구청 협력</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK GRID -->
+<section id="work">
+  <div class="section-head r">
+    <h2>현장에서 <em>만든</em> 것들</h2>
+    <a href="https://blog.naver.com/aboutdfwm" target="_blank" class="grid-link">블로그에서 전체 보기 →</a>
+  </div>
+  <div class="work-grid">
+    <!-- tall left -->
+    <div class="work-item tall r">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNTA0MDFfODkg/MDAxNzQzNDc0OTczMTcy.Et7CdSpcX5JM0Ft56csEfoIGgW3pYnDPe-eM_dCwC4gg.DUMx9zTwlI7mbP50gIjezh3hgwxDZSjVbiauOQFTDJAg.JPEG/IMG_0498.JPG?type=s2" alt="K-패션 수주회" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">K-Fashion</span>
+        <span class="work-title">25SS K-패션 브랜드<br>기획전시 & 수주회</span>
+      </div>
+    </div>
+    <!-- right top 2 -->
+    <div class="work-item r d1">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNjA1MjBfMjQ2/MDAxNzc5MjU5Njc5ODcx.VwZUwjU26LXv9Zr5awlcPGhW_VSL_rgXWtRnUTp-dKYg.dRA9fe5xPdvFSKuK80uL1uhmSuwp-N_Kou7_6DevndEg.JPEG/KakaoTalk_20260520_145844998.jpg?type=s2" alt="AI 교육" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">AI Education</span>
+        <span class="work-title">동대문 AI 콘텐츠<br>제작 교육 현장</span>
+      </div>
+    </div>
+    <div class="work-item r d2">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNTA5MDVfMjI2/MDAxNzU3MDUwMDYzNDc2.9niNkpYvmpX0DHv-FjIjnP3zL8sN9nPqnGUij-X8u_Yg.vSXPKkDLi2V8X2Pj8KFH-2S_p5a3C3uXU8pQS5v3pEgg.JPEG/KakaoTalk_20250905_110615070.jpg?type=s2" alt="일본 바이어" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">Global Buyer</span>
+        <span class="work-title">일본 바이어<br>동대문 바이어라운지 방문</span>
+      </div>
+    </div>
+    <!-- bottom row 3 -->
+    <div class="work-item r d1">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNjA0MTVfMTAx/MDAxNzc2MjU2MTEwODcy.141NcqCX2AL8P2hrCW45QtxGOGfk-l-zvd2Khy0MsHQg.PQlbv2PnCtbb4dzATeFET3IKd8ENzaAKzJdip9HzOw8g.JPEG/KakaoTalk_20260415_212618407_06.jpg?type=s2" alt="라이브커머스" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">Live Commerce</span>
+        <span class="work-title">라이브커머스<br>연계 지원 방안 논의</span>
+      </div>
+    </div>
+    <div class="work-item r d2">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNjAzMzFfMjUx/MDAxNzc0OTE4NjU5MDc3.eHFsdt4X0loXYF7xsPNxVqToQk4Bs8FGCITQ5EMTGjAg.V1zLyL-y3Y3ijbiRp_Bcg-TIWGvOfT9KCddGaObpR9Ug.JPEG/IMG%25A3%25DF5546.jpg?type=s2" alt="전통시장 협업" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">Traditional Market</span>
+        <span class="work-title">단양구경시장 ×<br>바이어라운지 상생 이벤트</span>
+      </div>
+    </div>
+    <div class="work-item r d3">
+      <div class="work-img">
+        <img src="https://blogthumb.pstatic.net/MjAyNTA5MDNfNTgg/MDAxNzU2ODczNzY1NzY0.00AJHNea55KHZUqYNA2T1L4G7GtWFWfur3t5w8X0rJkg.-zz9J7X5tYGNXJYBWzV3NPdoCg1awEFU94fROdqHhEwg.PNG/KakaoTalk_20250903_131948189_05.png?type=s2" alt="DDP 버스킹" loading="lazy">
+      </div>
+      <div class="work-overlay">
+        <span class="work-cat">Event</span>
+        <span class="work-title">동대문 DDP<br>버스킹 공연</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="exp-inner">
+    <p class="section-label r">Expertise</p>
+    <h2 class="r d1">동대문에서 쌓은<br><em>4가지 전문 역량</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card r">
+        <div class="exp-icon">🏪</div>
+        <h3>상권 활성화 기획</h3>
+        <p>동대문 패션도매시장 상권을 분석하고, 이벤트·팝업·쇼룸 운영 등 실질적인 상권 활성화 전략을 설계·실행합니다.</p>
+      </div>
+      <div class="exp-card r d1">
+        <div class="exp-icon">🤖</div>
+        <h3>AI 도입 · 교육</h3>
+        <p>도매상인들을 위한 AI 콘텐츠 제작, AI 모델 착장컷, AI 홍보영상 교육을 30회 이상 직접 기획·진행했습니다.</p>
+      </div>
+      <div class="exp-card r d2">
+        <div class="exp-icon">🌏</div>
+        <h3>글로벌 바이어 유치</h3>
+        <p>일본·중동 인플루언서 및 해외 바이어를 동대문으로 유치하고, 바이어라운지를 K-패션 글로벌 거점으로 운영합니다.</p>
+      </div>
+      <div class="exp-card r d3">
+        <div class="exp-icon">📋</div>
+        <h3>행정 · 정책 연계</h3>
+        <p>중구청·서울시설공단·쿠팡이츠 등 공공·민간기관과의 협력을 조율하고, 정책 연계 사업을 실현시켜 왔습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG RECENT POSTS -->
+<section id="blog">
+  <div class="blog-inner">
+    <h2 class="r">블로그에서 <em>현장을</em> 기록합니다</h2>
+    <div class="blog-strip">
+      <a href="https://blog.naver.com/PostView.naver?blogId=aboutdfwm&logNo=224293443657" target="_blank" class="blog-card r">
+        <div class="blog-thumb">
+          <img src="https://blogthumb.pstatic.net/MjAyNjA1MjJfMjUz/MDAxNzc5NDI3MTIxMDc3.--1pOgtmAE4HSdGgMtcqyJYiLob3HQqA61smePxK3y0g.fcfNFpnDV7o5UYLB2WS4HOn8BgzuybqgBQ0DxRtu-74g.PNG/92add947-4ee4-4f26-8889-1bd328443bdf.png?type=s2" alt="" loading="lazy">
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">2026. 05. 22</div>
+          <div class="blog-title">동대문 바이어라운지 AI 활용 기술 스터디 후기</div>
+        </div>
+      </a>
+      <a href="https://blog.naver.com/PostView.naver?blogId=aboutdfwm&logNo=224291396697" target="_blank" class="blog-card r d1">
+        <div class="blog-thumb">
+          <img src="https://blogthumb.pstatic.net/MjAyNjA1MjBfMjQ2/MDAxNzc5MjU5Njc5ODcx.VwZUwjU26LXv9Zr5awlcPGhW_VSL_rgXWtRnUTp-dKYg.dRA9fe5xPdvFSKuK80uL1uhmSuwp-N_Kou7_6DevndEg.JPEG/KakaoTalk_20260520_145844998.jpg?type=s2" alt="" loading="lazy">
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">2026. 05. 20</div>
+          <div class="blog-title">동대문 AI 콘텐츠 제작 교육 현장 스케치</div>
+        </div>
+      </a>
+      <a href="https://blog.naver.com/PostView.naver?blogId=aboutdfwm&logNo=224270183902" target="_blank" class="blog-card r d2">
+        <div class="blog-thumb">
+          <img src="https://blogthumb.pstatic.net/MjAyNjA0MzBfMjky/MDAxNzc3NTE0MjE0Mjgz.aO0JyOL4tJ27pbUoYjpE6-7IV9wuuClGBlOgp2veO56Qg.eDdh1tUzS83GiFCB3Zx9sQBPcTgF6S8H6XeB_IXoQWMg.PNG/496a6deb-8612-475c-82bc-02c9cc77796b.png?type=s2" alt="" loading="lazy">
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">2026. 04. 30</div>
+          <div class="blog-title">동대문패션상인연합회 회의 진행 현장 스케치</div>
+        </div>
+      </a>
+      <a href="https://blog.naver.com/PostView.naver?blogId=aboutdfwm&logNo=224235333385" target="_blank" class="blog-card r d3">
+        <div class="blog-thumb">
+          <img src="https://blogthumb.pstatic.net/MjAyNjAzMzFfMjUx/MDAxNzc0OTE4NjU5MDc3.eHFsdt4X0loXYF7xsPNxVqToQk4Bs8FGCITQ5EMTGjAg.V1zLyL-y3Y3ijbiRp_Bcg-TIWGvOfT9KCddGaObpR9Ug.JPEG/IMG%25A3%25DF5546.jpg?type=s2" alt="" loading="lazy">
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">2026. 03. 31</div>
+          <div class="blog-title">단양구경시장 × 바이어라운지 상생 이벤트</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-bg"></div>
+  <div class="vision-inner">
+    <span class="section-label r">Future Vision</span>
+    <h2 class="r d1">
+      공무원 경험을 넘어<br>
+      <em>동대문 전문 컨설턴트</em>로
+    </h2>
+    <p class="r d2">
+      서울 중구청에서 쌓은 현장 경험, 네트워크, 정책 이해를 바탕으로
+      K-패션 상권 활성화 전문 컨설팅 브랜드 DFWM을 구축해 나갑니다.
+      동대문 도매시장의 디지털 전환, 글로벌 바이어 유치, AI 도입 전략까지—
+      이 모든 것을 하나의 브랜드로 연결합니다.
+    </p>
+    <a href="https://blog.naver.com/aboutdfwm" target="_blank" class="cta-btn r d3">블로그에서 더 알아보기</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">DFWM</span>
+  <span class="footer-txt">© 2026 DFWM · 서울 중구 동대문</span>
+  <a href="https://blog.naver.com/aboutdfwm" target="_blank" class="footer-link">Naver Blog →</a>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>80));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
